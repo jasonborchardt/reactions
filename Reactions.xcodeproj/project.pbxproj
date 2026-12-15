@@ -7,15 +7,72 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4D0A4CBF2557DEF7624FC0B0 /* ReactionCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9C44993623449B177D350A19 /* ReactionCore */; };
+		338CBE4CAA0FAB52729D7758 /* libReactionCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = DC1B833A5C3C49FD418DCBDB /* libReactionCore.a */; };
+		44E4D597F30462A852F3AF57 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB64B72DFFF359AC07FD2F0 /* CameraPreview.swift */; };
+		51E7DB3BCBD0F0FD93BE697B /* CameraProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA457D2354AEF2EE3B69065 /* CameraProvider.swift */; };
+		56BD96C6707103C7EA4EB12A /* libReactionCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = DC1B833A5C3C49FD418DCBDB /* libReactionCore.a */; };
+		5CC8272E62A8BD6DDD3E4CB8 /* CameraCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F3B44BF648A60CDDA01806 /* CameraCapture.swift */; };
+		5F90FAA53C7C16DB9352A580 /* ReactionsCamera.systemextension in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = 6AB45EE66BDA9A401BDB264E /* ReactionsCamera.systemextension */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		618F46A1E39B7DE733115697 /* GestureTrigger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602705B9829495EEAEE6EF0B /* GestureTrigger.swift */; };
+		6A582408A07245607487AB42 /* CameraInstallation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AC52B7B614B927D8EF0BB8A /* CameraInstallation.swift */; };
 		B547BF1D3E20B22718967C55 /* ReactionsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79E5D4A77A16147B9E790A62 /* ReactionsApp.swift */; };
+		D98ACF9214E1C8D44C8FEB93 /* CameraEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = F848A7E7B810802C16D28E70 /* CameraEffects.swift */; };
+		DFDCA6AF74F6CBA22D2D2298 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13482A0CB6C6344F8817C100 /* main.swift */; };
+		FE5C6D66973C1C53555E5D3F /* Reaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98856B0916E06F95AF154984 /* Reaction.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		1F789851C93EA255B62856AA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E93DDB62BB2AB091857845FB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C44927DF63A80B9EF7555B7E;
+			remoteInfo = ReactionCore;
+		};
+		396B212097BC11F620A3422C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E93DDB62BB2AB091857845FB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FED9C0CE9FA7B4887D1846A9;
+			remoteInfo = ReactionsCamera;
+		};
+		6B0F61EBDFF71C7D90B374EE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E93DDB62BB2AB091857845FB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C44927DF63A80B9EF7555B7E;
+			remoteInfo = ReactionCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4DFBEB082086C8D864E310ED /* Embed System Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(SYSTEM_EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				5F90FAA53C7C16DB9352A580 /* ReactionsCamera.systemextension in Embed System Extensions */,
+			);
+			name = "Embed System Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		0AC52B7B614B927D8EF0BB8A /* CameraInstallation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraInstallation.swift; sourceTree = "<group>"; };
+		13482A0CB6C6344F8817C100 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		28138E0D94570ECFA7058439 /* ReactionsApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReactionsApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		5EFD32BF0D6C85062C780520 /* ReactionCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ReactionCore; path = Packages/ReactionCore; sourceTree = SOURCE_ROOT; };
+		602705B9829495EEAEE6EF0B /* GestureTrigger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureTrigger.swift; sourceTree = "<group>"; };
+		6AB45EE66BDA9A401BDB264E /* ReactionsCamera.systemextension */ = {isa = PBXFileReference; explicitFileType = "wrapper.system-extension"; includeInIndex = 0; path = ReactionsCamera.systemextension; sourceTree = BUILT_PRODUCTS_DIR; };
 		79E5D4A77A16147B9E790A62 /* ReactionsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReactionsApp.swift; sourceTree = "<group>"; };
+		7AA457D2354AEF2EE3B69065 /* CameraProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraProvider.swift; sourceTree = "<group>"; };
+		88F3B44BF648A60CDDA01806 /* CameraCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCapture.swift; sourceTree = "<group>"; };
+		98856B0916E06F95AF154984 /* Reaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reaction.swift; sourceTree = "<group>"; };
 		A9A260F20A54E97AEA8E7729 /* Reactions.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Reactions.xcconfig; sourceTree = "<group>"; };
+		BCB64B72DFFF359AC07FD2F0 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
+		DC1B833A5C3C49FD418DCBDB /* libReactionCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libReactionCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		F848A7E7B810802C16D28E70 /* CameraEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraEffects.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -23,19 +80,37 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4D0A4CBF2557DEF7624FC0B0 /* ReactionCore in Frameworks */,
+				338CBE4CAA0FAB52729D7758 /* libReactionCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D58656E680F57250A778677A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				56BD96C6707103C7EA4EB12A /* libReactionCore.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		159184E8B05DE8B3EE30C587 /* ReactionsCamera */ = {
+			isa = PBXGroup;
+			children = (
+				7AA457D2354AEF2EE3B69065 /* CameraProvider.swift */,
+				13482A0CB6C6344F8817C100 /* main.swift */,
+			);
+			path = ReactionsCamera;
+			sourceTree = "<group>";
+		};
 		285ED810A455222A97DE08B0 = {
 			isa = PBXGroup;
 			children = (
 				8DE0E5AF63B5A5EB0D5DE39E /* Config */,
-				B8FFD6FF681D10625496570A /* Packages */,
+				9D099D5A014F27EF3C343E62 /* ReactionCore */,
 				6C5660B0B53B651EA531C059 /* ReactionsApp */,
+				159184E8B05DE8B3EE30C587 /* ReactionsCamera */,
 				5A64080AAD6F4030E46A3B4B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,7 +118,9 @@
 		5A64080AAD6F4030E46A3B4B /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				DC1B833A5C3C49FD418DCBDB /* libReactionCore.a */,
 				28138E0D94570ECFA7058439 /* ReactionsApp.app */,
+				6AB45EE66BDA9A401BDB264E /* ReactionsCamera.systemextension */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -51,6 +128,8 @@
 		6C5660B0B53B651EA531C059 /* ReactionsApp */ = {
 			isa = PBXGroup;
 			children = (
+				0AC52B7B614B927D8EF0BB8A /* CameraInstallation.swift */,
+				BCB64B72DFFF359AC07FD2F0 /* CameraPreview.swift */,
 				79E5D4A77A16147B9E790A62 /* ReactionsApp.swift */,
 			);
 			path = ReactionsApp;
@@ -64,12 +143,16 @@
 			path = Config;
 			sourceTree = "<group>";
 		};
-		B8FFD6FF681D10625496570A /* Packages */ = {
+		9D099D5A014F27EF3C343E62 /* ReactionCore */ = {
 			isa = PBXGroup;
 			children = (
-				5EFD32BF0D6C85062C780520 /* ReactionCore */,
+				88F3B44BF648A60CDDA01806 /* CameraCapture.swift */,
+				F848A7E7B810802C16D28E70 /* CameraEffects.swift */,
+				602705B9829495EEAEE6EF0B /* GestureTrigger.swift */,
+				98856B0916E06F95AF154984 /* Reaction.swift */,
 			);
-			path = Packages;
+			name = ReactionCore;
+			path = Packages/ReactionCore/Sources/ReactionCore;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -81,18 +164,57 @@
 			buildPhases = (
 				503EF945A29E824D946BDAE9 /* Sources */,
 				243774CE6016C63AA1F4583B /* Frameworks */,
+				4DFBEB082086C8D864E310ED /* Embed System Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5C3B9E7DA30D2AFEA4B0D488 /* PBXTargetDependency */,
+				955B24BE717A97840C175FD7 /* PBXTargetDependency */,
+			);
+			name = ReactionsApp;
+			packageProductDependencies = (
+			);
+			productName = ReactionsApp;
+			productReference = 28138E0D94570ECFA7058439 /* ReactionsApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C44927DF63A80B9EF7555B7E /* ReactionCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5731D261CBBFBA6A0063BA20 /* Build configuration list for PBXNativeTarget "ReactionCore" */;
+			buildPhases = (
+				1CFD964C9C5201AAE9BF688F /* Sources */,
+				FC843130E8C97F61FDEA800B /* Copy Swift Objective-C Interface Header */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = ReactionsApp;
+			name = ReactionCore;
 			packageProductDependencies = (
-				9C44993623449B177D350A19 /* ReactionCore */,
 			);
-			productName = ReactionsApp;
-			productReference = 28138E0D94570ECFA7058439 /* ReactionsApp.app */;
-			productType = "com.apple.product-type.application";
+			productName = ReactionCore;
+			productReference = DC1B833A5C3C49FD418DCBDB /* libReactionCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		FED9C0CE9FA7B4887D1846A9 /* ReactionsCamera */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98A9FA5EE6D9E2B7D33828D5 /* Build configuration list for PBXNativeTarget "ReactionsCamera" */;
+			buildPhases = (
+				ABF4C9D8D29B230A058D511F /* Sources */,
+				D58656E680F57250A778677A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C839924EF8656F35E4FAE9A7 /* PBXTargetDependency */,
+			);
+			name = ReactionsCamera;
+			packageProductDependencies = (
+			);
+			productName = ReactionsCamera;
+			productReference = 6AB45EE66BDA9A401BDB264E /* ReactionsCamera.systemextension */;
+			productType = "com.apple.product-type.system-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -107,6 +229,10 @@
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
+					FED9C0CE9FA7B4887D1846A9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = D895C1F3113739DF377E0903 /* Build configuration list for PBXProject "Reactions" */;
@@ -118,31 +244,125 @@
 			);
 			mainGroup = 285ED810A455222A97DE08B0;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (
-				F4962A45FDE5DC85995A60AC /* XCLocalSwiftPackageReference "Packages/ReactionCore" */,
-			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5A64080AAD6F4030E46A3B4B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				C44927DF63A80B9EF7555B7E /* ReactionCore */,
 				96EC53E975AD57EB61CBE20D /* ReactionsApp */,
+				FED9C0CE9FA7B4887D1846A9 /* ReactionsCamera */,
 			);
 		};
 /* End PBXProject section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		FC843130E8C97F61FDEA800B /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
+		1CFD964C9C5201AAE9BF688F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5CC8272E62A8BD6DDD3E4CB8 /* CameraCapture.swift in Sources */,
+				D98ACF9214E1C8D44C8FEB93 /* CameraEffects.swift in Sources */,
+				618F46A1E39B7DE733115697 /* GestureTrigger.swift in Sources */,
+				FE5C6D66973C1C53555E5D3F /* Reaction.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		503EF945A29E824D946BDAE9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6A582408A07245607487AB42 /* CameraInstallation.swift in Sources */,
+				44E4D597F30462A852F3AF57 /* CameraPreview.swift in Sources */,
 				B547BF1D3E20B22718967C55 /* ReactionsApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABF4C9D8D29B230A058D511F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51E7DB3BCBD0F0FD93BE697B /* CameraProvider.swift in Sources */,
+				DFDCA6AF74F6CBA22D2D2298 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		5C3B9E7DA30D2AFEA4B0D488 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C44927DF63A80B9EF7555B7E /* ReactionCore */;
+			targetProxy = 1F789851C93EA255B62856AA /* PBXContainerItemProxy */;
+		};
+		955B24BE717A97840C175FD7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FED9C0CE9FA7B4887D1846A9 /* ReactionsCamera */;
+			targetProxy = 396B212097BC11F620A3422C /* PBXContainerItemProxy */;
+		};
+		C839924EF8656F35E4FAE9A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C44927DF63A80B9EF7555B7E /* ReactionCore */;
+			targetProxy = 6B0F61EBDFF71C7D90B374EE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		1F49DE2D435C8BD6DE502EE7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		502B8E91B7497658C337E3C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A9A260F20A54E97AEA8E7729 /* Reactions.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/ReactionsCamera.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Config/CameraInfo.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(REACTIONS_BUNDLE_IDENTIFIER).camera";
+				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
 		512D4065333D9452B369A05E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -204,13 +424,20 @@
 			baseConfigurationReference = A9A260F20A54E97AEA8E7729 /* Reactions.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/ReactionsApp.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Reactions uses your camera to preview video and detect gestures.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(REACTIONS_BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = Reactions;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
@@ -222,16 +449,36 @@
 			baseConfigurationReference = A9A260F20A54E97AEA8E7729 /* Reactions.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/ReactionsApp.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Reactions uses your camera to preview video and detect gestures.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(REACTIONS_BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = Reactions;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B77F0BBDFDBD2E7939CF17F3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Debug;
 		};
@@ -298,9 +545,50 @@
 			};
 			name = Debug;
 		};
+		C6DFBBB68B3ECA0759B615D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A9A260F20A54E97AEA8E7729 /* Reactions.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/ReactionsCamera.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Config/CameraInfo.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(REACTIONS_BUNDLE_IDENTIFIER).camera";
+				PRODUCT_NAME = "$(PRODUCT_BUNDLE_IDENTIFIER)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		5731D261CBBFBA6A0063BA20 /* Build configuration list for PBXNativeTarget "ReactionCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B77F0BBDFDBD2E7939CF17F3 /* Debug */,
+				1F49DE2D435C8BD6DE502EE7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		98A9FA5EE6D9E2B7D33828D5 /* Build configuration list for PBXNativeTarget "ReactionsCamera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				502B8E91B7497658C337E3C8 /* Debug */,
+				C6DFBBB68B3ECA0759B615D0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		B01F3EAFE7907CCBCC905DF1 /* Build configuration list for PBXNativeTarget "ReactionsApp" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -320,20 +608,6 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCLocalSwiftPackageReference section */
-		F4962A45FDE5DC85995A60AC /* XCLocalSwiftPackageReference "Packages/ReactionCore" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/ReactionCore;
-		};
-/* End XCLocalSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		9C44993623449B177D350A19 /* ReactionCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = ReactionCore;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E93DDB62BB2AB091857845FB /* Project object */;
 }

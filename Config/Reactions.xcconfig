@@ -1,4 +1,4 @@
-PRODUCT_BUNDLE_IDENTIFIER = com.example.reactions
+REACTIONS_BUNDLE_IDENTIFIER = com.example.reactions
 CODE_SIGN_STYLE = Automatic
 DEVELOPMENT_TEAM =
 #include? "Local.xcconfig"

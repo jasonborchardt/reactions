@@ -35,3 +35,9 @@ Append one entry per run with task IDs, environment, procedure, expected result,
 - Passed — SwiftPM built ReactionCore and ran its XCTest with zero failures. The managed session required a workspace-local module and manifest cache and `--disable-sandbox` to avoid launching a nested SwiftPM sandbox.
 - Passed — `swiftc` compiled ReactionCore and linked the SwiftUI app source into an arm64 executable targeting macOS 14. The generated Xcode project passed `plutil -lint`.
 - Blocked — `xcodebuild clean build` stopped during local package manifest loading because the session cannot write Xcode's SwiftPM user cache. Run the README build and launch the app on a Mac session with normal Xcode cache access.
+
+### Prototype build and tests
+
+- Passed — Shared Xcode scheme clean-built the unsigned arm64 app and embedded camera extension. The app links the same ReactionCore sources as the Swift package. Native Xcode linking avoids the package manifest cache restriction in this session.
+- Passed — Three package tests covered saved effect IDs, a gap in gesture evidence, and release behavior after a tracking dropout. The pixel-level compositor test skipped because Metal is unavailable in the session.
+- Blocked — The managed shell discovered zero AVFoundation camera inputs, and no valid code signing identities were available. Signed system extension activation, actual gesture recognition, segmentation timing, Apple reaction coexistence, and remote delivery remain unverified. Follow the [prototype instructions](../README.md#try-the-prototype) on a camera-equipped Mac.

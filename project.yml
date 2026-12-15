@@ -3,10 +3,11 @@ options:
   minimumXcodeGenVersion: 2.49.0
   deploymentTarget:
     macOS: "14.0"
-packages:
-  ReactionCore:
-    path: Packages/ReactionCore
 targets:
+  ReactionCore:
+    type: library.static
+    platform: macOS
+    sources: [Packages/ReactionCore/Sources/ReactionCore]
   ReactionsApp:
     type: application
     platform: macOS
@@ -17,11 +18,41 @@ targets:
     settings:
       base:
         PRODUCT_NAME: Reactions
+        PRODUCT_BUNDLE_IDENTIFIER: $(REACTIONS_BUNDLE_IDENTIFIER)
+        CODE_SIGN_ENTITLEMENTS: Config/ReactionsApp.entitlements
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: Reactions uses your camera to preview video and detect gestures.
         SWIFT_VERSION: "5.0"
     dependencies:
-      - package: ReactionCore
+      - target: ReactionCore
+      - target: ReactionsCamera
+        embed: true
+        codeSign: true
+  ReactionsCamera:
+    type: system-extension
+    platform: macOS
+    sources: [ReactionsCamera]
+    configFiles:
+      Debug: Config/Reactions.xcconfig
+      Release: Config/Reactions.xcconfig
+    info:
+      path: Config/CameraInfo.plist
+      properties:
+        CFBundlePackageType: SYSX
+        NSSystemExtensionUsageDescription: Reactions Camera sends gesture effects to video calls.
+        NSCameraUsageDescription: Reactions Camera uses your camera to add gesture effects to your calls.
+        CMIOExtension:
+          CMIOExtensionMachServiceName: $(TeamIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(REACTIONS_BUNDLE_IDENTIFIER).camera
+        PRODUCT_NAME: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CODE_SIGN_ENTITLEMENTS: Config/ReactionsCamera.entitlements
+        SWIFT_VERSION: "5.0"
+        SKIP_INSTALL: YES
+    dependencies:
+      - target: ReactionCore
 schemes:
   Reactions:
     build:

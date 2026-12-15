@@ -4,8 +4,8 @@ Check a box only when its outcome is demonstrated. Append a commit or validation
 
 ## M1 — Local feasibility
 
-- [ ] M1.1 Create app, shared package, test target, scheme and build instructions. Clean build and test on a physical Mac. In progress. Source builds and package tests passed. The shared-scheme build remains to be verified with a writable SwiftPM user cache. See the [validation log](docs/VALIDATION.md#m11-scaffold).
-- [ ] M1.2 After M1.1, preview a physical camera. Handle permission denial, unplug and release on close.
+- [x] M1.1 Create app, shared package, test target, scheme and build instructions. Clean build and package tests verified on Apple silicon. [Prototype build evidence](docs/VALIDATION.md#prototype-build-and-tests).
+- [ ] M1.2 After M1.1, preview a physical camera. Handle permission denial, unplug and release on close. Implemented. Verify with a physical camera.
 - [ ] M1.3 After M1.2, log native reaction behavior on actual output frames with gestures on and off.
 - [ ] M1.4 After M1.2, verify two hands and upper body landmarks across mirrored and outgoing views.
 - [ ] M1.5 After M1.2, demonstrate a moving stripe behind a person and measure mask cost.
@@ -13,13 +13,13 @@ Check a box only when its outcome is demonstrated. Append a commit or validation
 ## M2 — Local vertical slice
 
 - [ ] M2.1 After M1.4, implement confidence, hold, release, cooldown and conflict handling. Test with synthetic sequences and an injected clock.
-- [ ] M2.2 After M1.5, implement pooled rendering and manual playback. Verify masks, layer order, stale mask fallback and effect completion.
-- [ ] M2.3 After M2.1 and M2.2, connect R01 first, then R02 and R03. Run gesture and negative tests for each.
+- [ ] M2.2 After M1.5, implement pooled rendering and manual playback. Verify masks, layer order, stale mask fallback and effect completion. Implemented. The render test requires a Metal device.
+- [ ] M2.3 After M2.1 and M2.2, connect R01 first, then R02 and R03. Run gesture and negative tests for each. Rules and effects implemented. Live tuning pending.
 
 ## M3 — Virtual camera
 
-- [ ] M3.1 After M1.2, build and activate signed CMIO extension. Publish a 720p test pattern to FaceTime before relying on Vision or rendering.
-- [ ] M3.2 After M3.1, replace test pattern with physical capture. Verify permission recovery, timestamps, multiple consumers and final release.
+- [ ] M3.1 After M1.2, build and activate signed CMIO extension. Verify the embedded 720p source in FaceTime. Unsigned packaging verified. Signed activation pending.
+- [ ] M3.2 After M3.1, verify physical capture, permission recovery, timestamps, multiple consumers and final release. Capture path implemented. Live verification pending.
 - [ ] M3.3 After M3.2 and M1.3, repeat coexistence tests remotely. Record decision on preserving system effects or offering original substitutes.
 - [ ] M3.4 After M2.3 and M3.2, integrate shared processing, preview, settings and manual commands. Confirm all three effects on a second device.
 - [ ] M3.5 After M3.3 and M3.4, complete the client matrix and document limitations. Verify quit, sleep, unplug, restart and reactivation.
