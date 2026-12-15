@@ -1,0 +1,30 @@
+# Validation log
+
+No hardware runs yet. Record date, commit, Mac model, chip, macOS build, camera, active format, app or browser version, settings and observed result per run. Use pass, fail, blocked or untested. Record only aggregate measurements and written observations.
+
+## Native coexistence and client matrix
+
+Run on a built-in Mac camera first. Repeat with Studio Display when available. Disable meeting-app background effects for baseline, then enable blur or replacement to check whether it hides our animation. Compare physical capture, virtual output and the remote participant's view. Check native gestures both enabled and disabled. Note which app owns the macOS Video menu and any duplicates.
+
+| Surface | Camera selectable | Native effects | R01–03 visible | Notes |
+| --- | --- | --- | --- | --- |
+| Physical input pixel buffers | — | Untested | — | M1.3 |
+| Virtual camera preview | Untested | Untested | Untested | |
+| FaceTime | Untested | Untested | Untested | |
+| Zoom | Untested | Untested | Untested | |
+| Microsoft Teams | Untested | Untested | Untested | |
+| Google Meet in Safari | Untested | Untested | Untested | |
+| Google Meet in Chrome | Untested | Untested | Untested | |
+| Discord | Untested | Untested | Untested | |
+
+## Proposed acceptance checks
+
+- Per gesture, attempt 20 deliberate holds across different distances, lighting and participants. Aim for at least 18 correct activations, zero repeats on sustained holds and zero accidental activations in a 15-minute ordinary conversation sample. Report actual counts and conditions. Include typing, pointing, adjusting glasses and another person entering frame.
+- Exercise interrupted holds, jitter, missing joints, rapid release and return, overlapping native gestures and manual commands during cooldown. Verify by synthetic sequences and live use.
+- Move hands through hair and across the face. Check for mask lag, edge halos, cropping and unwanted foreground spill. With missing segmentation, verify clean pass-through.
+- Compare 10 minutes each of pass-through and repeated effects at the same format. Record delivered fps, drops, analysis rate, p50 and p95 latency, CPU, GPU, memory trend and thermal state. Compare against the plan's targets. Report capture-to-publication time separately from the added cost over baseline.
+- Deny and restore access, stop the camera, unplug, sleep and wake, connect two clients, quit the menu app and close the final client. Confirm no stale personal frames, no loopback, no persistent camera use and no stored frames or landmarks.
+
+## Run history
+
+Append one entry per run with task IDs, environment, procedure, expected result, observations, pass/fail and next action. Link follow-up tasks for failures.

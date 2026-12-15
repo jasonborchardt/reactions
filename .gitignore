@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.p12
+*.mobileprovision
+*.provisionprofile
+Local.xcconfig
+PrivateFixtures/
+Reactions.bundle
