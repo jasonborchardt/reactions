@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		11B5681015257896C2553A59 /* ReactionPose.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE5F824CF2D11926334A831A /* ReactionPose.swift */; };
 		338CBE4CAA0FAB52729D7758 /* libReactionCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = DC1B833A5C3C49FD418DCBDB /* libReactionCore.a */; };
 		44E4D597F30462A852F3AF57 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB64B72DFFF359AC07FD2F0 /* CameraPreview.swift */; };
 		51E7DB3BCBD0F0FD93BE697B /* CameraProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA457D2354AEF2EE3B69065 /* CameraProvider.swift */; };
@@ -70,6 +71,7 @@
 		88F3B44BF648A60CDDA01806 /* CameraCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCapture.swift; sourceTree = "<group>"; };
 		98856B0916E06F95AF154984 /* Reaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reaction.swift; sourceTree = "<group>"; };
 		A9A260F20A54E97AEA8E7729 /* Reactions.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Reactions.xcconfig; sourceTree = "<group>"; };
+		AE5F824CF2D11926334A831A /* ReactionPose.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReactionPose.swift; sourceTree = "<group>"; };
 		BCB64B72DFFF359AC07FD2F0 /* CameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreview.swift; sourceTree = "<group>"; };
 		DC1B833A5C3C49FD418DCBDB /* libReactionCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libReactionCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		F848A7E7B810802C16D28E70 /* CameraEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraEffects.swift; sourceTree = "<group>"; };
@@ -150,6 +152,7 @@
 				F848A7E7B810802C16D28E70 /* CameraEffects.swift */,
 				602705B9829495EEAEE6EF0B /* GestureTrigger.swift */,
 				98856B0916E06F95AF154984 /* Reaction.swift */,
+				AE5F824CF2D11926334A831A /* ReactionPose.swift */,
 			);
 			name = ReactionCore;
 			path = Packages/ReactionCore/Sources/ReactionCore;
@@ -284,6 +287,7 @@
 				D98ACF9214E1C8D44C8FEB93 /* CameraEffects.swift in Sources */,
 				618F46A1E39B7DE733115697 /* GestureTrigger.swift in Sources */,
 				FE5C6D66973C1C53555E5D3F /* Reaction.swift in Sources */,
+				11B5681015257896C2553A59 /* ReactionPose.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

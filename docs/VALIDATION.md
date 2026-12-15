@@ -47,3 +47,8 @@ Append one entry per run with task IDs, environment, procedure, expected result,
 - Built a Terminal probe that discovers Reactions Camera through AVFoundation and checks for 30 frames, increasing timestamps and a visible image without saving any pixels. Run it before the call if the meeting app cannot show the feed.
 - The managed session exercised the missing-camera result. It discovered zero devices and exited with an explicit error. It still has no valid signing identities, and `systemextensionsctl list` returned an OSSystemExtension error.
 - Both capture entry points now exclude virtual cameras. The extension clears reused output buffers to opaque black before rendering and reports physical input failures in the unified log. The signed probe and call still require a camera-equipped Mac.
+
+### Gesture landmark fixtures
+
+- Passed — Synthetic Vision landmark cases exercise the same geometry as the live analyzer. The OK rule rejects a partially folded hand, the raised fist rule rejects a thumbs-up and a hand whose wrist does not match the detected body, and the crossed-forearm rule requires the arms to intersect.
+- Package run — Six passed, one skipped for missing Metal, zero failures. The Apple silicon Xcode build passed. Live inference and actual reaction coexistence remain unverified.

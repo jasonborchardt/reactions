@@ -45,79 +45,17 @@ final class CameraEffects {
 
     private func detectGesture(in image: CVPixelBuffer) -> Reaction? {
         guard (try? handler.perform([hands, body], on: image)) != nil else { return nil }
-        let upperBody = body.results?.first
-        if let upperBody, isCrossed(upperBody) { return .denied }
-        for hand in hands.results ?? [] {
-            if isOK(hand) { return .perfect }
-            if let upperBody, isRaisedFist(hand, body: upperBody) { return .powerUp }
-        }
-        return nil
+        let torso = body.results?.first.flatMap { try? $0.recognizedPoints(.all) }
+        let handPoints = (hands.results ?? []).compactMap { try? $0.recognizedPoints(.all) }
+        return ReactionPose.classify(
+            hands: handPoints.map { $0.compactMapValues(visible) },
+            body: torso?.compactMapValues(visible)
+        )
     }
 
-    private func isOK(_ hand: VNHumanHandPoseObservation) -> Bool {
-        guard let points = try? hand.recognizedPoints(.all),
-              let wrist = visible(points[.wrist]),
-              let middle = visible(points[.middleMCP]),
-              let thumb = visible(points[.thumbTip]),
-              let index = visible(points[.indexTip]) else { return false }
-        let palm = distance(wrist, middle)
-        guard palm > 0.025, distance(thumb, index) < 0.30 * palm else { return false }
-        let extended: [(VNHumanHandPoseObservation.JointName, VNHumanHandPoseObservation.JointName)] =
-            [(.middleTip, .middlePIP), (.ringTip, .ringPIP), (.littleTip, .littlePIP)]
-        return extended.allSatisfy { tip, joint in
-            guard let a = visible(points[tip]), let b = visible(points[joint]) else { return false }
-            return distance(wrist, a) > distance(wrist, b) + 0.2 * palm
-        }
-    }
-
-    private func isRaisedFist(_ hand: VNHumanHandPoseObservation, body: VNHumanBodyPoseObservation) -> Bool {
-        guard let points = try? hand.recognizedPoints(.all),
-              let torso = try? body.recognizedPoints(.all),
-              let wrist = visible(points[.wrist]),
-              let middle = visible(points[.middleMCP]),
-              let left = visible(torso[.leftShoulder]),
-              let right = visible(torso[.rightShoulder]),
-              wrist.y > (left.y + right.y) / 2 else { return false }
-        let palm = distance(wrist, middle)
-        guard palm > 0.025 else { return false }
-        let curled: [(VNHumanHandPoseObservation.JointName, VNHumanHandPoseObservation.JointName)] =
-            [(.indexTip, .indexPIP), (.middleTip, .middlePIP), (.ringTip, .ringPIP), (.littleTip, .littlePIP)]
-        return curled.allSatisfy { tip, joint in
-            guard let a = visible(points[tip]), let b = visible(points[joint]) else { return false }
-            return distance(wrist, a) < distance(wrist, b) + 0.1 * palm
-        }
-    }
-
-    private func isCrossed(_ body: VNHumanBodyPoseObservation) -> Bool {
-        guard let points = try? body.recognizedPoints(.all),
-              let leftShoulder = visible(points[.leftShoulder]),
-              let rightShoulder = visible(points[.rightShoulder]),
-              let leftElbow = visible(points[.leftElbow]),
-              let rightElbow = visible(points[.rightElbow]),
-              let leftWrist = visible(points[.leftWrist]),
-              let rightWrist = visible(points[.rightWrist]) else { return false }
-        let center = (leftShoulder.x + rightShoulder.x) / 2
-        let shoulderY = (leftShoulder.y + rightShoulder.y) / 2
-        let width = distance(leftShoulder, rightShoulder)
-        guard width > 0.08,
-              (leftWrist.x - center) * (leftShoulder.x - center) < 0,
-              (rightWrist.x - center) * (rightShoulder.x - center) < 0,
-              abs(leftWrist.y - shoulderY) < width * 0.8,
-              abs(rightWrist.y - shoulderY) < width * 0.8 else { return false }
-        func side(_ a: CGPoint, _ b: CGPoint, _ c: CGPoint) -> CGFloat {
-            (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
-        }
-        return side(leftElbow, leftWrist, rightElbow) * side(leftElbow, leftWrist, rightWrist) < 0
-            && side(rightElbow, rightWrist, leftElbow) * side(rightElbow, rightWrist, leftWrist) < 0
-    }
-
-    private func visible(_ point: VNRecognizedPoint?) -> CGPoint? {
-        guard let point, point.confidence >= 0.55 else { return nil }
+    private func visible(_ point: VNRecognizedPoint) -> CGPoint? {
+        guard point.confidence >= 0.55 else { return nil }
         return point.location
-    }
-
-    private func distance(_ a: CGPoint, _ b: CGPoint) -> CGFloat {
-        hypot(a.x - b.x, a.y - b.y)
     }
 
     static func composite(_ image: CIImage, effect: Frame?, now: CFTimeInterval) -> CIImage {
