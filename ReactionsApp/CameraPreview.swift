@@ -105,11 +105,7 @@ private final class PreviewCamera: ObservableObject {
 
     func refresh() {
         guard isOpen else { return }
-        let devices = AVCaptureDevice.DiscoverySession(
-            deviceTypes: [.builtInWideAngleCamera, .external],
-            mediaType: .video,
-            position: .unspecified
-        ).devices
+        let devices = CameraCapture.physicalDevices()
         self.devices = devices
         if selectedID.isEmpty, let first = devices.first {
             selectedID = first.uniqueID

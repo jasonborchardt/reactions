@@ -1,5 +1,6 @@
 import AVFoundation
 import CoreImage
+import IOKit.audio
 import QuartzCore
 
 public final class CameraCapture: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
@@ -14,6 +15,17 @@ public final class CameraCapture: NSObject, AVCaptureVideoDataOutputSampleBuffer
     private var effects = CameraEffects()
     private var lastAnalysis: CFTimeInterval = 0
     private var generation = UUID()
+
+    public static func physicalDevices() -> [AVCaptureDevice] {
+        AVCaptureDevice.DiscoverySession(
+            deviceTypes: [.builtInWideAngleCamera, .external],
+            mediaType: .video,
+            position: .unspecified
+        ).devices.filter {
+            $0.transportType != Int32(kIOAudioDeviceTransportTypeVirtual)
+                && $0.localizedName != "Reactions Camera"
+        }
+    }
 
     public override init() { super.init() }
 
@@ -72,11 +84,11 @@ public final class CameraCapture: NSObject, AVCaptureVideoDataOutputSampleBuffer
 
         session.beginConfiguration()
         defer { session.commitConfiguration() }
+        guard session.canAddInput(input) else { return false }
+        session.addInput(input)
         if session.canSetSessionPreset(.hd1280x720) {
             session.sessionPreset = .hd1280x720
         }
-        guard session.canAddInput(input) else { return false }
-        session.addInput(input)
         guard session.canAddOutput(output) else { return false }
         session.addOutput(output)
         if let connection = output.connection(with: .video), connection.isVideoMirroringSupported {

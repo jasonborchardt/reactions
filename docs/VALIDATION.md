@@ -41,3 +41,9 @@ Append one entry per run with task IDs, environment, procedure, expected result,
 - Passed — Shared Xcode scheme clean-built the unsigned arm64 app and embedded camera extension. The app links the same ReactionCore sources as the Swift package. Native Xcode linking avoids the package manifest cache restriction in this session.
 - Passed — Three package tests covered saved effect IDs, a gap in gesture evidence, and release behavior after a tracking dropout. The pixel-level compositor test skipped because Metal is unavailable in the session.
 - Blocked — The managed shell discovered zero AVFoundation camera inputs, and no valid code signing identities were available. Signed system extension activation, actual gesture recognition, segmentation timing, Apple reaction coexistence, and remote delivery remain unverified. Follow the [prototype instructions](../README.md#try-the-prototype) on a camera-equipped Mac.
+
+### Camera delivery probe
+
+- Built a Terminal probe that discovers Reactions Camera through AVFoundation and checks for 30 frames, increasing timestamps and a visible image without saving any pixels. Run it before the call if the meeting app cannot show the feed.
+- The managed session exercised the missing-camera result. It discovered zero devices and exited with an explicit error. It still has no valid signing identities, and `systemextensionsctl list` returned an OSSystemExtension error.
+- Both capture entry points now exclude virtual cameras. The extension clears reused output buffers to opaque black before rendering and reports physical input failures in the unified log. The signed probe and call still require a camera-equipped Mac.

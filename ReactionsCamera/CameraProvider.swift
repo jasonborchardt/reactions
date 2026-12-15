@@ -3,6 +3,7 @@ import CoreImage
 import CoreMediaIO
 import IOKit.audio
 import Metal
+import OSLog
 import QuartzCore
 import ReactionCore
 
@@ -63,6 +64,7 @@ private final class CameraStream: NSObject, CMIOExtensionStreamSource {
     private let descriptionOfFrame: CMVideoFormatDescription
     private let pool: CVPixelBufferPool
     private let capture = CameraCapture()
+    private let logger = Logger(subsystem: "com.reactions.camera", category: "stream")
     private let queue = DispatchQueue(label: "com.reactions.camera.stream", qos: .userInteractive)
     private let context = MTLCreateSystemDefaultDevice().map { CIContext(mtlDevice: $0) } ?? CIContext()
     private let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -167,22 +169,44 @@ private final class CameraStream: NSObject, CMIOExtensionStreamSource {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
             capture.stop()
-            let devices = AVCaptureDevice.DiscoverySession(
-                deviceTypes: [.builtInWideAngleCamera, .external], mediaType: .video, position: .unspecified
-            ).devices
-            let camera = devices.first { $0.deviceType == .builtInWideAngleCamera }
-                ?? devices.first { $0.transportType != Int32(kIOAudioDeviceTransportTypeVirtual) && $0.localizedName != "Reactions Camera" }
-            if let camera {
-                capture.start(camera) { _ in }
+            let devices = CameraCapture.physicalDevices()
+            guard let camera = devices.first(where: { $0.deviceType == .builtInWideAngleCamera })
+                ?? devices.first else {
+                logger.error("No physical camera was discovered.")
+                return
+            }
+            capture.start(camera) { [logger] started in
+                if started {
+                    logger.info("Started physical camera capture.")
+                } else {
+                    logger.error("Could not start physical camera capture.")
+                }
             }
         case .notDetermined:
+            logger.info("Requesting physical camera permission.")
             AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
-                guard granted else { return }
-                self?.queue.async { [weak self] in self?.startCapture(generation: generation) }
+                guard let self else { return }
+                guard granted else {
+                    self.logger.error("Physical camera permission was denied.")
+                    return
+                }
+                self.queue.async { [weak self] in self?.startCapture(generation: generation) }
             }
         default:
-            break
+            logger.error("The extension is unauthorized to use the physical camera.")
         }
+    }
+
+    private func clearFrame(_ buffer: CVPixelBuffer) -> Bool {
+        guard CVPixelBufferLockBaseAddress(buffer, []) == kCVReturnSuccess else { return false }
+        defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
+        guard let address = CVPixelBufferGetBaseAddress(buffer) else { return false }
+        // Write opaque BGRA black even when Core Image cannot render. The pool may reuse a camera frame.
+        address.assumingMemoryBound(to: UInt32.self).update(
+            repeating: UInt32(0xFF000000).littleEndian,
+            count: CVPixelBufferGetBytesPerRow(buffer) / 4 * CVPixelBufferGetHeight(buffer)
+        )
+        return true
     }
 
     private func publishFrame() {
@@ -191,20 +215,18 @@ private final class CameraStream: NSObject, CMIOExtensionStreamSource {
         guard CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(nil, pool, options as CFDictionary, &buffer) == kCVReturnSuccess,
               let buffer else { return }
         let bounds = CGRect(x: 0, y: 0, width: Self.width, height: Self.height)
-        let image: CIImage
+        let stamp = CMClockGetTime(CMClockGetHostTimeClock())
+        // Clear reused buffers before rendering so a failed render cannot send an older picture.
+        guard clearFrame(buffer) else { return }
         if let input = capture.image(at: CACurrentMediaTime()) {
             let scale = max(bounds.width / input.extent.width, bounds.height / input.extent.height)
             let scaled = input.transformed(by: .init(scaleX: scale, y: scale))
-            image = scaled.transformed(by: .init(
+            let image = scaled.transformed(by: .init(
                 translationX: bounds.midX - scaled.extent.midX,
                 y: bounds.midY - scaled.extent.midY
             )).cropped(to: bounds)
-        } else {
-            image = CIImage(color: .black).cropped(to: bounds)
+            context.render(image, to: buffer, bounds: bounds, colorSpace: colorSpace)
         }
-
-        let stamp = CMClockGetTime(CMClockGetHostTimeClock())
-        context.render(image, to: buffer, bounds: bounds, colorSpace: colorSpace)
         var timing = CMSampleTimingInfo(
             duration: Self.frameDuration, presentationTimeStamp: stamp, decodeTimeStamp: .invalid
         )
