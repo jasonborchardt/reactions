@@ -1,6 +1,6 @@
 # Validation log
 
-No hardware runs yet. Record date, commit, Mac model, chip, macOS build, camera, active format, app or browser version, settings and observed result per run. Use pass, fail, blocked or untested. Record only aggregate measurements and written observations.
+No camera hardware runs yet. Record date, commit, Mac model, chip, macOS build, camera, active format, app or browser version, settings and observed result per run. Use pass, fail, blocked or untested. Record only aggregate measurements and written observations.
 
 ## Native coexistence and client matrix
 
@@ -28,3 +28,10 @@ Run on a built-in Mac camera first. Repeat with Studio Display when available. D
 ## Run history
 
 Append one entry per run with task IDs, environment, procedure, expected result, observations, pass/fail and next action. Link follow-up tasks for failures.
+
+### M1.1 scaffold
+
+- Environment — Apple silicon, macOS 27.2.1 (26B131), Xcode 27.2 (27B52), targeting macOS 14.
+- Passed — SwiftPM built ReactionCore and ran its XCTest with zero failures. The managed session required a workspace-local module and manifest cache and `--disable-sandbox` to avoid launching a nested SwiftPM sandbox.
+- Passed — `swiftc` compiled ReactionCore and linked the SwiftUI app source into an arm64 executable targeting macOS 14. The generated Xcode project passed `plutil -lint`.
+- Blocked — `xcodebuild clean build` stopped during local package manifest loading because the session cannot write Xcode's SwiftPM user cache. Run the README build and launch the app on a Mac session with normal Xcode cache access.

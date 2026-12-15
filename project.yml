@@ -1,0 +1,31 @@
+name: Reactions
+options:
+  minimumXcodeGenVersion: 2.49.0
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  ReactionCore:
+    path: Packages/ReactionCore
+targets:
+  ReactionsApp:
+    type: application
+    platform: macOS
+    sources: [ReactionsApp]
+    configFiles:
+      Debug: Config/Reactions.xcconfig
+      Release: Config/Reactions.xcconfig
+    settings:
+      base:
+        PRODUCT_NAME: Reactions
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSUIElement: YES
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - package: ReactionCore
+schemes:
+  Reactions:
+    build:
+      targets:
+        ReactionsApp: all
+    run:
+      config: Debug

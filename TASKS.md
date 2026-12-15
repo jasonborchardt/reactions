@@ -4,7 +4,7 @@ Check a box only when its outcome is demonstrated. Append a commit or validation
 
 ## M1 — Local feasibility
 
-- [ ] M1.1 Create app, shared package, test target, scheme and build instructions. Clean build and test on a physical Mac.
+- [ ] M1.1 Create app, shared package, test target, scheme and build instructions. Clean build and test on a physical Mac. In progress. Source builds and package tests passed. The shared-scheme build remains to be verified with a writable SwiftPM user cache. See the [validation log](docs/VALIDATION.md#m11-scaffold).
 - [ ] M1.2 After M1.1, preview a physical camera. Handle permission denial, unplug and release on close.
 - [ ] M1.3 After M1.2, log native reaction behavior on actual output frames with gestures on and off.
 - [ ] M1.4 After M1.2, verify two hands and upper body landmarks across mirrored and outgoing views.
